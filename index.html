@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusTimer - Customizable Productivity Timer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="overlay-layer" id="overlayLayer"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>FocusTimer</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode">
+          <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="settingsToggle" title="Open Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mode-tabs">
+      <button class="mode-tab active" data-mode="standard">Standard Timer</button>
+      <button class="mode-tab" data-mode="pomodoro">Pomodoro</button>
+      <button class="mode-tab" data-mode="countdown">Countdown</button>
+    </nav>
+
+    <main class="timer-main">
+      <!-- Standard Timer Mode -->
+      <section class="timer-section active" id="standardSection">
+        <div class="timer-display-wrapper">
+          <svg class="progress-ring" viewBox="0 0 120 120">
+            <circle class="progress-ring-bg" cx="60" cy="60" r="54"></circle>
+            <circle class="progress-ring-fill" id="standardProgress" cx="60" cy="60" r="54"></circle>
+          </svg>
+          <div class="timer-display" id="standardDisplay">00:00:00</div>
+        </div>
+        <div class="input-group" id="standardInputs">
+          <div class="time-input">
+            <label>Hours</label>
+            <input type="number" id="stdHours" min="0" max="99" value="0">
+          </div>
+          <div class="time-input">
+            <label>Minutes</label>
+            <input type="number" id="stdMinutes" min="0" max="59" value="5">
+          </div>
+          <div class="time-input">
+            <label>Seconds</label>
+            <input type="number" id="stdSeconds" min="0" max="59" value="0">
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="stdStart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Start
+          </button>
+          <button class="btn btn-secondary" id="stdPause" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            Pause
+          </button>
+          <button class="btn btn-ghost" id="stdReset">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <!-- Pomodoro Mode -->
+      <section class="timer-section" id="pomodoroSection">
+        <div class="pomodoro-status" id="pomodoroStatus">Focus Time</div>
+        <div class="session-dots" id="sessionDots">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="timer-display-wrapper pomodoro-wrapper">
+          <svg class="progress-ring" viewBox="0 0 120 120">
+            <circle class="progress-ring-bg" cx="60" cy="60" r="54"></circle>
+            <circle class="progress-ring-fill pomodoro-fill" id="pomodoroProgress" cx="60" cy="60" r="54"></circle>
+          </svg>
+          <div class="timer-display" id="pomodoroDisplay">25:00</div>
+        </div>
+        <div class="pomodoro-config" id="pomodoroConfig">
+          <div class="config-row">
+            <div class="config-item">
+              <label>Work</label>
+              <input type="number" id="pomoWork" min="1" max="60" value="25">
+            </div>
+            <div class="config-item">
+              <label>Short Break</label>
+              <input type="number" id="pomoShort" min="1" max="30" value="5">
+            </div>
+            <div class="config-item">
+              <label>Long Break</label>
+              <input type="number" id="pomoLong" min="1" max="60" value="15">
+            </div>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="pomoStart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Start
+          </button>
+          <button class="btn btn-secondary" id="pomoPause" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            Pause
+          </button>
+          <button class="btn btn-ghost" id="pomoReset">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <!-- Countdown Mode -->
+      <section class="timer-section" id="countdownSection">
+        <div class="countdown-config" id="countdownConfig">
+          <div class="config-field">
+            <label>Event Name</label>
+            <input type="text" id="cdName" placeholder="e.g., Exam, Workout, Birthday" value="My Event">
+          </div>
+          <div class="config-field">
+            <label>Target Date & Time</label>
+            <input type="datetime-local" id="cdTarget">
+          </div>
+        </div>
+        <div class="timer-display-wrapper countdown-wrapper">
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="countdown-item">
+              <span class="countdown-value" id="cdDays">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="cdHours">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="cdMinutes">00</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-value" id="cdSeconds">00</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+        <div class="countdown-message" id="countdownMessage"></div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="cdStart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Start
+          </button>
+          <button class="btn btn-secondary" id="cdPause" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            Pause
+          </button>
+          <button class="btn btn-ghost" id="cdReset">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            Reset
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Settings Panel -->
+    <aside class="settings-panel" id="settingsPanel">
+      <div class="settings-header">
+        <h2>Settings</h2>
+        <button class="icon-btn" id="closeSettings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-content">
+        <div class="settings-group">
+          <h3>Sound</h3>
+          <div class="setting-item">
+            <label>Alarm Sound</label>
+            <select id="soundSelect">
+              <option value="beep">Digital Beep</option>
+              <option value="chime">Soft Chime</option>
+              <option value="bell">Bell Ring</option>
+              <option value="custom">Custom Upload</option>
+            </select>
+          </div>
+          <div class="setting-item custom-sound" id="customSoundWrap" style="display:none;">
+            <label>Upload Sound (MP3/WAV)</label>
+            <div class="drop-zone" id="soundDropZone">
+              <input type="file" id="soundUpload" accept="audio/mp3,audio/wav,audio/mpeg,audio/wave">
+              <div class="drop-zone-text">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                <span>Drag & drop or click to upload</span>
+              </div>
+            </div>
+            <div class="file-name" id="soundFileName"></div>
+          </div>
+          <div class="setting-item">
+            <label>Volume</label>
+            <div class="slider-wrap">
+              <input type="range" id="volumeSlider" min="0" max="100" value="80">
+              <span id="volumeValue">80%</span>
+            </div>
+          </div>
+          <div class="setting-item">
+            <button class="btn btn-ghost btn-small" id="previewSound">Preview Sound</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Background</h3>
+          <div class="setting-item">
+            <label>Choose Background</label>
+            <div class="bg-options">
+              <button class="bg-option active" data-bg="gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></button>
+              <button class="bg-option" data-bg="nature" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);"></button>
+              <button class="bg-option" data-bg="abstract" style="background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%);"></button>
+              <button class="bg-option" data-bg="custom" id="customBgBtn">+</button>
+            </div>
+          </div>
+          <div class="setting-item custom-bg" id="customBgWrap" style="display:none;">
+            <label>Upload Image</label>
+            <div class="drop-zone" id="bgDropZone">
+              <input type="file" id="bgUpload" accept="image/*">
+              <div class="drop-zone-text">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                <span>Drag & drop or click to upload</span>
+              </div>
+            </div>
+            <div class="file-name" id="bgFileName"></div>
+          </div>
+          <div class="setting-item toggle-row">
+            <label>Blur Background</label>
+            <label class="switch">
+              <input type="checkbox" id="blurToggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="setting-item toggle-row">
+            <label>Dark Overlay</label>
+            <label class="switch">
+              <input type="checkbox" id="overlayToggle" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Notifications</h3>
+          <div class="setting-item toggle-row">
+            <label>Enable Notifications</label>
+            <label class="switch">
+              <input type="checkbox" id="notifToggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="settings-backdrop" id="settingsBackdrop"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
